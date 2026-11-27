@@ -1,0 +1,62 @@
+# OpenSSL configuration for the internal PKI of Laboratory Work No. 5
+# Paths are relative to the folder from which pki.sh is run (the PKI root).
+
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = ./ca
+certs             = $dir/certs
+crl_dir           = $dir/crl
+new_certs_dir     = $dir/newcerts
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+private_key       = $dir/private/ca.key
+certificate       = $dir/certs/ca.crt
+crl               = $dir/crl/ca.crl
+RANDFILE          = $dir/private/.rand
+default_md        = sha256
+default_days      = 365
+default_crl_days  = 30
+preserve          = no
+policy            = policy_strict
+unique_subject    = yes
+copy_extensions   = none
+
+[ policy_strict ]
+countryName             = match
+organizationName        = match
+commonName              = supplied
+emailAddress            = optional
+
+[ req ]
+default_bits        = 2048
+distinguished_name  = req_distinguished_name
+string_mask         = utf8only
+default_md          = sha256
+prompt              = no
+
+[ req_distinguished_name ]
+C  = MD
+O  = FAF UTM
+CN = placeholder
+
+# Extensions of the self-signed CA certificate
+[ v3_ca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:true
+keyUsage               = critical, digitalSignature, cRLSign, keyCertSign
+
+# Extensions of a user certificate (signing documents only)
+[ usr_cert ]
+basicConstraints       = critical, CA:false
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage               = critical, digitalSignature, nonRepudiation
+extendedKeyUsage       = emailProtection, codeSigning
+crlDistributionPoints  = URI:http://pki.faf.local/ca.crl
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always
