@@ -10,7 +10,7 @@ Technical University of Moldova, FCIM
 | 2 | Cryptanalysis of Monoalphabetic Ciphers (frequency analysis with Crypto Corner, variant 3) | [lab2](lab2) |
 | 3 | Polyalphabetic Ciphers – the Playfair cipher for Romanian (Task 3.1) | [lab3](lab3) |
 | 4 | Block Ciphers. DES – round key Ki from K+ (Task 2.3) | [lab4](lab4) |
-| 5 | Public-key cryptography (RSA, ElGamal, Diffie-Hellman in Wolfram) and an internal PKI with OpenSSL | [lab5](lab5) |
+| 5 | Public-key cryptography (RSA, ElGamal, Diffie-Hellman in Wolfram) | [lab5](lab5) |
 | 6 | Hash functions and digital signatures (RSA signature with MD6-128, ElGamal signature with MD2) | [lab6](lab6) |
 
 ## Lab 1 – Caesar cipher (Romanian alphabet, n = 31)
@@ -80,30 +80,15 @@ python3 gui.py
 - `lab4/screenshots/` – screenshots used in the report
 - `lab4/Lab4_AugustinCarazanu_FAF-243.pdf` – the report
 
-## Lab 5 – Public-key cryptography and PKI
+## Lab 5 – Public-key cryptography
 
-**Part I** (lab sheet "Criptografia cu chei publice"): RSA with n of 2048 bits, ElGamal and the Diffie-Hellman
+Lab sheet "Criptografia cu chei publice": RSA with n of 2048 bits, ElGamal and the Diffie-Hellman
 exchange for an AES-256 key, with the given 2048-bit prime p (RFC 7919 group ffdhe2048) and g = 2.
 The message m = "Carazanu Augustin" is converted to a number through its hexadecimal ASCII codes.
 Computed in a Wolfram Cloud notebook (Wolfram Language, the same as Mathematica).
 
-**Part II** (lab sheet "PKI and DSA"): an internal PKI with OpenSSL. Root CA with a 4096-bit RSA key and a
-self-signed certificate valid 3650 days; users get 2048-bit RSA keys with certificates valid 365 days;
-keys can be revoked (CRL); users sign files (SHA-256 + RSA) and verify signatures.
-
-```bash
-cd lab5/pki
-./pki.sh init                 # asks for the CA pass phrase (or set CA_PASS)
-./pki.sh issue alice alice@utm.md
-./pki.sh sign alice order.txt
-./pki.sh verify alice order.txt
-./pki.sh revoke alice keyCompromise
-./pki.sh list
-```
-
 - `lab5/wolfram/lab5_rsa_elgamal_dh.wl` – the Wolfram Language code, one block per notebook cell
-- `lab5/pki/pki.sh`, `lab5/pki/openssl.cnf` – the PKI script and the OpenSSL configuration
-- `lab5/*/screenshots/` – screenshots used in the report
+- `lab5/wolfram/screenshots/` – screenshots used in the report
 - `lab5/Lab5_AugustinCarazanu_FAF-243.pdf` – the report
 
 ## Lab 6 – Hash functions and digital signatures
