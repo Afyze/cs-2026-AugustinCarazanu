@@ -11,6 +11,7 @@ Technical University of Moldova, FCIM
 | 3 | Polyalphabetic Ciphers – the Playfair cipher for Romanian (Task 3.1) | [lab3](lab3) |
 | 4 | Block Ciphers. DES – round key Ki from K+ (Task 2.3) | [lab4](lab4) |
 | 5 | Public-key cryptography (RSA, ElGamal, Diffie-Hellman in Wolfram) and an internal PKI with OpenSSL | [lab5](lab5) |
+| 6 | Hash functions and digital signatures (RSA signature with MD6-128, ElGamal signature with MD2) | [lab6](lab6) |
 
 ## Lab 1 – Caesar cipher (Romanian alphabet, n = 31)
 
@@ -104,3 +105,27 @@ cd lab5/pki
 - `lab5/pki/pki.sh`, `lab5/pki/openssl.cnf` – the PKI script and the OpenSSL configuration
 - `lab5/*/screenshots/` – screenshots used in the report
 - `lab5/Lab5_AugustinCarazanu_FAF-243.pdf` – the report
+
+## Lab 6 – Hash functions and digital signatures
+
+The message m is the plaintext decrypted in Lab 2 (variant 3, 2457 letters). The hash functions follow from
+i = (k mod 24) + 1 with k = 3, so i = 4: **MD6-128** for the RSA signature (Task 2) and **MD2** for the
+ElGamal signature (Task 3).
+
+- hash values computed on browserling.com (All Hash Generator) and converted to decimal on rapidtables.com;
+  MD2 is also computed in Wolfram (Wolfram has no MD6)
+- **RSA**: two random 1536-bit primes, n of exactly 3072 bits, e = 65537, s = h^d mod n, check s^e mod n = h
+- **ElGamal**: the given 2048-bit prime p and g = 2, random x and k with gcd(k, p − 1) = 1,
+  r = g^k mod p, s = (h − x r) k^-1 mod (p − 1), check y^r r^s = g^h (mod p)
+- a changed message ("1400" → "1401") is rejected by both signatures
+
+```bash
+cd lab6/verify
+python3 check_signatures.py   # re-checks every value produced in Wolfram (pip install pycryptodome for MD2)
+```
+
+- `lab6/wolfram/lab6_rsa_elgamal_signatures.wl` – the Wolfram Language code, one block per notebook cell
+- `lab6/message_m.txt`, `lab6/message_m_modified.txt` – the signed message and the changed one
+- `lab6/verify/` – own MD6 implementation, the values printed by the notebook and the independent check
+- `lab6/screenshots/` – screenshots used in the report
+- `lab6/Lab6_AugustinCarazanu_FAF-243.pdf` – the report
